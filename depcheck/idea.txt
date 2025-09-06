@@ -1,0 +1,74 @@
+🔹 Core Concept
+
+A CLI + small library in Python that:
+
+Reads a project’s dependency definition file(s).
+
+Fetches metadata from package registries (npm, PyPI, crates.io, etc.).
+
+Reports:
+
+Outdated dependencies (newer versions available).
+
+Security advisories (using public APIs like OSV.dev or GitHub Advisories).
+
+Possible lighter/faster alternatives (via curated rules or API suggestions).
+
+🔹 Input / Output
+Input
+
+User runs the tool in a project folder.
+
+Tool detects dependency file(s):
+
+package.json (Node)
+
+requirements.txt / pyproject.toml (Python)
+
+Cargo.toml (Rust)
+
+Optional: Gemfile, composer.json, etc.
+
+Output
+
+
+
+depcheck/                     # Root package
+│
+├── __init__.py
+├── cli.py                    # CLI entry point (Typer/Argparse)
+├── main.py                   # High-level app runner
+│
+├── parsers/                  # Ecosystem-specific dependency parsers
+│   ├── __init__.py
+│   ├── base_parser.py         # Abstract base class
+│   ├── python_parser.py       # Parse requirements.txt / pyproject.toml
+│   ├── node_parser.py         # Parse package.json
+│   ├── rust_parser.py         # Parse Cargo.toml
+│
+├── registries/                # Registry connectors (fetch latest versions, metadata)
+│   ├── __init__.py
+│   ├── base_registry.py       # Common interface
+│   ├── pypi_registry.py
+│   ├── npm_registry.py
+│   ├── crates_registry.py
+│
+├── security/                  # Security advisory checks
+│   ├── __init__.py
+│   ├── osv_client.py          # Queries OSV.dev API
+│
+├── analysis/                  # Logic for comparing versions & finding replacements
+│   ├── __init__.py
+│   ├── analyzer.py
+│   ├── replacements.py        # Curated map of lighter alternatives
+│
+├── reporting/                 # Output handling
+│   ├── __init__.py
+│   ├── table_reporter.py      # Rich-based CLI tables
+│   ├── json_reporter.py       # JSON export
+│   ├── markdown_reporter.py   # Markdown export (optional)
+│
+└── utils/                     # Helper functions
+    ├── __init__.py
+    ├── version_utils.py       # Compare semantic versions
+    ├── file_utils.py          # Detect project files

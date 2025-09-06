@@ -1,0 +1,4 @@
+httpx Consider migrating to httpx.
+fastapi Consider migrating to fastapi.
+numpy==2.3.2
+pandas==2.3.2
