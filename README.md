@@ -1,4 +1,4 @@
-# Lightweight Dependency Tracker
+# Dependency Tracker
 
 A simple tool to analyze, report, and improve the health of your project's dependencies. Supports Python (`requirements.txt`) and Node.js (`package.json`).
 
